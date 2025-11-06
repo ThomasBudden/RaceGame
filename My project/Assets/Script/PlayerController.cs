@@ -11,6 +11,8 @@ public class PlayerController : MonoBehaviour
     public float turnSpeed;
     public float drag;
     public float breaking;
+    public bool check1Check;
+    public bool check2Check;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -41,25 +43,36 @@ public class PlayerController : MonoBehaviour
         {
             rb.AddForce((-(rb.linearVelocity)/ 100)* Time.deltaTime);
         }
-        if (Keyboard.current.aKey.isPressed != true && rb.angularVelocity > 0)
+        /*if (Keyboard.current.aKey.isPressed != true && rb.angularVelocity > 0)
         {
             rb.AddTorque((-rb.angularVelocity) / 10);
         }
         if (Keyboard.current.dKey.isPressed != true && rb.angularVelocity < 0)
         {
             rb.AddTorque((rb.angularVelocity) / 10);
-        }
+        }*/
         Debug.Log(rb.angularVelocity);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("FinishLine"))
+        if (collision.gameObject.tag == ("FinishLine") && check1Check == true && check2Check == true)
         {
             EventManagerScript.current.onFinishLap();
+        }
+        if (collision.gameObject.tag == ("Check1"))
+        {
+            EventManagerScript.current.onCheck1();
+            check1Check = true;
+        }
+        if (collision.gameObject.tag == ("Check2"))
+        {
+            EventManagerScript.current.onCheck2();
+            check2Check = true;
         }
     }
     private void OnFinishLap()
     {
-
+        check1Check = false;
+        check2Check = false;
     }
 }

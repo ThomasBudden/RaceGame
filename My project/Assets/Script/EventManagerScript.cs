@@ -20,4 +20,20 @@ public class EventManagerScript : MonoBehaviour
             FinishLap();
         }
     }
+    public event Action Check1;
+    public void onCheck1()
+    {
+        if (Check1 != null)
+        {
+            Check1();
+        }
+    }
+    public event Action Check2;
+    public void onCheck2()
+    {
+        if (Check2 != null)
+        {
+            Check2();
+        }
+    }
 }

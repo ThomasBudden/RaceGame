@@ -21,11 +21,11 @@ public class UiManagerScript : MonoBehaviour
     }
     private void OnFinishLap()
     {
-        if (Time.time - StartTime < bestTime)
+        if (Time.time - StartTime < bestTime && bestTime != 0)
         {
             bestTime = Time.time;
             highTxt.text = bestTime.ToString();
-            StartTime = Time.time;
         }
+        StartTime = Time.time;
     }
 }

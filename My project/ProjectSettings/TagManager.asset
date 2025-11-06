@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - FinishLine
+  - Check1
+  - Check2
   layers:
   - Default
   - TransparentFX
